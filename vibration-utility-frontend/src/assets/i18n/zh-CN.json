@@ -2,7 +2,10 @@
     "application": {
         "nodes": {
             "funh-vibration-utility-vibration-utility-app": {
-                "displayHz": "每秒刷新次数"
+                "displayHz": "每秒刷新次数",
+                "thresholdLabel": "设置振动阈值",
+                "thresholdTitle": "设置振动阈值",
+                "jointThreshold": "关节 {{joint}}"
             }
         }
     },

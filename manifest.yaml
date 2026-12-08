@@ -3,7 +3,7 @@ metadata:
   urcapID: "vibration-utility"
   vendorName: "funh"
   urcapName: "Vibration Utility"
-  version: 1.1.0
+  version: 1.2.0
 artifacts:
   webArchives:
   - id: "vibration-utility-frontend"

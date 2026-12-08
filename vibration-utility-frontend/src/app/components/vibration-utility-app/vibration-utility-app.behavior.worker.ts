@@ -6,18 +6,19 @@ import {
     ScriptBuilder
 } from '@universal-robots/contribution-api';
 import { URCAP_ID, VENDOR_ID } from '../../../generated/contribution-constants';
-import { clampDisplayHz, clampRunForNumMin, DISPLAY_HZ, RUN_FOR_NUM_MIN } from './constant';
-import { VibrationUtilityAppNode } from './vibration-utility-app.node';
+import { clampDisplayHz, clampPeakLimits, clampRunForNumMin, defaultPeakLimits, DISPLAY_HZ, RUN_FOR_NUM_MIN } from './constant';
+import { VIBRATION_APP_NODE_TYPE, VibrationUtilityAppNode } from './vibration-utility-app.node';
 import { vibrationPeakErrorScript } from './vibration-peak-error.script';
 
 // factory is required
 const createApplicationNode = (): OptionalPromise<VibrationUtilityAppNode> => ({
-    type: 'funh-vibration-utility-vibration-utility-app',    // type is required
+    type: VIBRATION_APP_NODE_TYPE,    // type is required
     version: '1.0.0',     // version is required
     parameters: {
         scriptsEnabled: true,
         runForNumMin: RUN_FOR_NUM_MIN,
         displayHz: DISPLAY_HZ,
+        peakLimits: defaultPeakLimits(),
     },
 });
 
@@ -45,6 +46,7 @@ const withScriptSwitch = (loadedNode: ApplicationNode, defaultNode: VibrationUti
             scriptsEnabled: loaded.parameters?.scriptsEnabled !== false,
             runForNumMin: clampRunForNumMin(loaded.parameters?.runForNumMin),
             displayHz: clampDisplayHz(loaded.parameters?.displayHz),
+            peakLimits: clampPeakLimits(loaded.parameters?.peakLimits),
         },
     };
 };

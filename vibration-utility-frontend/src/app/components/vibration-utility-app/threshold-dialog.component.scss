@@ -1,0 +1,31 @@
+:host ::ng-deep .ur-dialog,
+:host ::ng-deep .ur-dialog.raise-for-keyboard {
+  height: auto !important;
+  min-height: 100%;
+}
+
+:host ::ng-deep .ur-dialog-container {
+  height: auto !important;
+  max-height: 90vh !important;
+  overflow: auto !important;
+  grid-template-rows: auto auto auto !important;
+}
+
+:host ::ng-deep .ur-dialog-content {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.threshold-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.threshold-input {
+  display: block;
+  align-self: flex-start;
+}

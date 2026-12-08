@@ -1,0 +1,30 @@
+<ur-generic-dialog
+    [title]="'application.nodes.funh-vibration-utility-vibration-utility-app.thresholdTitle' | translate"
+    [canSave]="true"
+    [neverRaiseForKeyboard]="true"
+    (beforeClose)="onClose($event)"
+>
+    <ur-dialog-header>
+        <header class="ur-dialog-header">
+            <ur-heading type="h1" size="medium">
+                {{ 'application.nodes.funh-vibration-utility-vibration-utility-app.thresholdTitle' | translate }}
+            </ur-heading>
+        </header>
+    </ur-dialog-header>
+    <div class="threshold-dialog">
+        @for (joint of joints; track joint) {
+            <ur-dialog-number-input
+                class="threshold-input"
+                [style.width]="dialogInputWidth"
+                [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.jointThreshold' | translate: { joint: joint }"
+                [value]="limits[joint]"
+                [min]="specs[joint].minUrad"
+                [max]="specs[joint].maxUrad"
+                [step]="1"
+                suffix="urad"
+                keyboardLayout="numeric-fixed-positive"
+                (valueChanged)="onLimitChange(joint, $event)"
+            ></ur-dialog-number-input>
+        }
+    </div>
+</ur-generic-dialog>

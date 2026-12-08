@@ -5,7 +5,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { URCAP_ID, VENDOR_ID } from '../../../generated/contribution-constants';
-import { DISPLAY_HZ_MAX } from '../vibration-utility-app/constant';
+import { clampPeakLimits, defaultPeakLimits, DISPLAY_HZ_MAX } from '../vibration-utility-app/constant';
+import { VIBRATION_APP_NODE_TYPE, VibrationUtilityAppNode } from '../vibration-utility-app/vibration-utility-app.node';
 
 export interface JointMeasurement {
     joint: number;
@@ -58,7 +59,6 @@ interface ChartCurve {
 }
 
 const JOINT_COUNT = 6;
-const PEAK_LIMIT_URAD = 150;
 const POLL_MS = Math.round(1000 / DISPLAY_HZ_MAX);
 const MAX_SAMPLES = 4000;
 const CHART_W = 640;
@@ -97,7 +97,7 @@ export class VibrationUtilitySidebarComponent implements SidebarItemPresenter, O
     protected readonly plotBottom = PAD_T + PLOT_H;
     protected readonly yTitleInset = (PAD_L / CHART_W) * 100;
     protected readonly legend = JOINT_COLORS.map((color, joint) => ({ color, joint }));
-    protected readonly peakLimitUrad = PEAK_LIMIT_URAD;
+    protected peakLimits = defaultPeakLimits();
 
     protected rows: Array<JointMeasurement | undefined> = Array.from({ length: JOINT_COUNT });
     protected xTicks: ChartTick[] = axisTicksAt(1, PAD_L, PLOT_W);
@@ -119,6 +119,7 @@ export class VibrationUtilitySidebarComponent implements SidebarItemPresenter, O
     private statusSlot: HTMLElement | undefined;
     private statusResize: ResizeObserver | undefined;
     private statusFitFrame = 0;
+    private thresholdLoadedAt = 0;
 
     ngOnChanges(changes: SimpleChanges): void {
         const language = changes.robotSettings?.currentValue?.language as string | undefined;
@@ -134,6 +135,10 @@ export class VibrationUtilitySidebarComponent implements SidebarItemPresenter, O
 
         if (changes.presenterAPI?.currentValue && !this.programSub) {
             this.subscribeProgramStatus();
+        }
+
+        if (changes.presenterAPI?.currentValue) {
+            void this.refreshThresholds(true);
         }
 
         if (changes.presenterAPI?.currentValue && !this.started) {
@@ -340,6 +345,7 @@ export class VibrationUtilitySidebarComponent implements SidebarItemPresenter, O
         if (!this.measurementsUrl) {
             return;
         }
+        void this.refreshThresholds();
         this.http.get<MeasurementResponse>(this.measurementsUrl).subscribe({
             next: (response) => {
                 this.usbMounted = response.usbMounted === true;
@@ -356,6 +362,21 @@ export class VibrationUtilitySidebarComponent implements SidebarItemPresenter, O
                 this.cd.detectChanges();
             },
         });
+    }
+
+    private async refreshThresholds(force = false): Promise<void> {
+        const now = Date.now();
+        if (!force && now - this.thresholdLoadedAt < 1000) {
+            return;
+        }
+        this.thresholdLoadedAt = now;
+        try {
+            const node = await this.presenterAPI?.applicationService.getApplicationNode(VIBRATION_APP_NODE_TYPE) as VibrationUtilityAppNode | undefined;
+            this.peakLimits = clampPeakLimits(node?.parameters?.peakLimits);
+        } catch {
+            this.peakLimits = defaultPeakLimits();
+        }
+        this.cd.detectChanges();
     }
 
     private recordSample(time: number, peaks: number[]): void {

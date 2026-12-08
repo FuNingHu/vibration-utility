@@ -13,28 +13,50 @@
                 <div class="config-title">
                     {{ 'application.nodes.funh-vibration-utility-vibration-utility-app.configTitle' | translate }}
                 </div>
-                <ur-dialog-number-input
-                    class="run-for-input"
-                    [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.runForNumMin' | translate"
-                    [value]="runForNumMin"
-                    [min]="runForNumMinMin"
-                    [max]="runForNumMinMax"
-                    [step]="1"
-                    [disabled]="!scriptsEnabled"
-                    keyboardLayout="numeric-fixed-positive"
-                    (valueChanged)="onRunForNumMinChange($event)"
-                ></ur-dialog-number-input>
-                <ur-dialog-number-input
-                    class="run-for-input"
-                    [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.displayHz' | translate"
-                    [value]="displayHz"
-                    [min]="displayHzMin"
-                    [max]="displayHzMax"
-                    [step]="1"
-                    [disabled]="!scriptsEnabled"
-                    keyboardLayout="numeric-fixed-positive"
-                    (valueChanged)="onDisplayHzChange($event)"
-                ></ur-dialog-number-input>
+                <div class="run-for-row">
+                    <ur-dialog-number-input
+                        class="run-for-input"
+                        [style.width]="dialogInputWidth"
+                        [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.runForNumMin' | translate"
+                        [value]="runForNumMin"
+                        [min]="runForNumMinMin"
+                        [max]="runForNumMinMax"
+                        [step]="1"
+                        [disabled]="!scriptsEnabled"
+                        keyboardLayout="numeric-fixed-positive"
+                        (valueChanged)="onRunForNumMinChange($event)"
+                    ></ur-dialog-number-input>
+                    <ur-tag class="run-for-badge" [label]="runForTotalLabel" type="informative" [filled]="true"></ur-tag>
+                </div>
+                <div class="run-for-row">
+                    <ur-dialog-number-input
+                        class="run-for-input"
+                        [style.width]="dialogInputWidth"
+                        [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.displayHz' | translate"
+                        [value]="displayHz"
+                        [min]="displayHzMin"
+                        [max]="displayHzMax"
+                        [step]="1"
+                        [disabled]="!scriptsEnabled"
+                        keyboardLayout="numeric-fixed-positive"
+                        (valueChanged)="onDisplayHzChange($event)"
+                    ></ur-dialog-number-input>
+                    <ur-tag class="run-for-badge" [label]="sampleCountLabel" type="informative" [filled]="true"></ur-tag>
+                </div>
+                <div class="threshold-row">
+                    <span class="threshold-label">
+                        {{ 'application.nodes.funh-vibration-utility-vibration-utility-app.thresholdLabel' | translate }}
+                    </span>
+                    <ur-icon-button
+                        icon="dots-three-more"
+                        size="small"
+                        type="default"
+                        [disabled]="!scriptsEnabled"
+                        [title]="'application.nodes.funh-vibration-utility-vibration-utility-app.thresholdLabel' | translate"
+                        [attr.aria-label]="'application.nodes.funh-vibration-utility-vibration-utility-app.thresholdLabel' | translate"
+                        (handleClick)="openThresholds()"
+                    ></ur-icon-button>
+                </div>
             </div>
         </div>
     </ur-card>
