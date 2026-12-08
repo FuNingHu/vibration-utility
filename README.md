@@ -1,3 +1,11 @@
+## Basic information
+
+| | |
+| --- | --- |
+| Initial release | 2026-Dec-08 |
+| Last modified | 2026-Dec-08 |
+| Dev env. | Polyscope X 0.22.142 |
+| Minimum Polyscope version | 10.15.0 |
 
 ## CB3 and URCapX
 
