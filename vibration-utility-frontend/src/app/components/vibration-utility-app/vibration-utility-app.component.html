@@ -1,0 +1,42 @@
+@if (applicationNode) {
+<div class="component">
+    <ur-card class="config-card">
+        <div class="config-body">
+            <ur-toggle-switch
+                class="config-toggle"
+                [toggled]="scriptsEnabled"
+                [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.scriptsEnabled' | translate"
+                [labelPos]="'after'"
+                (handleToggle)="onScriptsToggle($event)"
+            ></ur-toggle-switch>
+            <div class="config-section" [class.is-disabled]="!scriptsEnabled">
+                <div class="config-title">
+                    {{ 'application.nodes.funh-vibration-utility-vibration-utility-app.configTitle' | translate }}
+                </div>
+                <ur-dialog-number-input
+                    class="run-for-input"
+                    [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.runForNumMin' | translate"
+                    [value]="runForNumMin"
+                    [min]="runForNumMinMin"
+                    [max]="runForNumMinMax"
+                    [step]="1"
+                    [disabled]="!scriptsEnabled"
+                    keyboardLayout="numeric-fixed-positive"
+                    (valueChanged)="onRunForNumMinChange($event)"
+                ></ur-dialog-number-input>
+                <ur-dialog-number-input
+                    class="run-for-input"
+                    [label]="'application.nodes.funh-vibration-utility-vibration-utility-app.displayHz' | translate"
+                    [value]="displayHz"
+                    [min]="displayHzMin"
+                    [max]="displayHzMax"
+                    [step]="1"
+                    [disabled]="!scriptsEnabled"
+                    keyboardLayout="numeric-fixed-positive"
+                    (valueChanged)="onDisplayHzChange($event)"
+                ></ur-dialog-number-input>
+            </div>
+        </div>
+    </ur-card>
+</div>
+}

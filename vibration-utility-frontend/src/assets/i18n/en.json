@@ -1,0 +1,27 @@
+{
+        "application": {
+          "nodes": {
+            "funh-vibration-utility-vibration-utility-app": {
+              "title": "Vibration Utility App",
+              "supportiveText": "Vibration Utility App - Supportive Text",
+              "configTitle": "Configuration",
+              "scriptsEnabled": "Add measurement scripts",
+              "runForNumMin": "run_for_num_min",
+              "displayHz": "Updates per second"
+              }
+        }
+    },
+    "sidebar-items": {
+          "funh-vibration-utility-vibration-utility-sidebar": {
+            "title": "Meas. Output",
+            "heading": "MAX PEAK-PEAK POSITION ERROR",
+            "waiting": "Waiting for program data",
+            "joint": "Joint",
+            "peak": "Peak-peak (urad)",
+            "tempMin": "Temp min (°C)",
+            "tempMax": "Temp max (°C)",
+            "chartTime": "Time (s)",
+            "chartPeak": "Peak-peak (urad)"
+          }
+    }
+}

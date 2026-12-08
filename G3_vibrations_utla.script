@@ -1,0 +1,495 @@
+def G3_vibrations_utla():
+  set_gravity([0.0, 0.0, 9.82])
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  step_count_131929b6_5487_4d73_bb22_048122ea6004 = 0.0
+  thread Step_Counter_Thread_f67a84f1_cdc2_4cc0_8fda_d9a7eb2af392():
+    while (True):
+      step_count_131929b6_5487_4d73_bb22_048122ea6004 = step_count_131929b6_5487_4d73_bb22_048122ea6004 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_f67a84f1_cdc2_4cc0_8fda_d9a7eb2af392()
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_payload(0.0)
+  set_safety_mode_transition_hardness(1)
+  set_tool_voltage(0)
+  $ 1 "BeforeStart"
+  $ 2 "Script: G3_vibrations_magnitude.script_bak"
+  ###### Operators for 6d vectors #######
+  def subtract_6d(a, b):
+    ret = [0,0,0,0,0,0]
+    i = 0
+    while (i < 6):
+      ret[i] = a[i] - b[i]
+      i = i + 1
+    end
+    return ret
+  end
+  
+  def subtract_3d(a, b):
+    ret = [0,0,0]
+    i = 0
+    while (i < 3):
+      ret[i] = a[i] - b[i]
+      i = i + 1
+    end
+    return ret
+  end
+  
+  def divide_6d_with_scalar(a, b):
+    ret = [0,0,0,0,0,0]
+    i = 0
+    while (i < 6):
+      ret[i] = a[i] / b
+      i = i + 1
+    end
+    return ret
+  end
+  
+  def divide_6d_entrywise_with_6d(a, b):
+    ret = [0,0,0,0,0,0]
+    i = 0
+    while (i < 6):
+      ret[i] = a[i] / b[i]
+      i = i + 1
+    end
+    return ret
+  end
+  
+  
+  ###### Error calculation #######
+  global pos_err = [0,0,0,0,0,0]
+  #global spd_JE_err = [0,0,0,0,0,0]
+  #global spd_ME_err = [0,0,0,0,0,0]
+  #global acc_data = [0,0,0]
+  
+  def get_joint_position_error():
+    actual = get_actual_joint_positions()
+    target = get_target_joint_positions()
+    pos_err = subtract_6d(actual, target)
+  end
+  
+  #def get_ME_joint_speed_error():
+  #  actual = get_actual_joint_speeds()
+  #  target = get_target_joint_speeds()
+  #  spd_ME_err = subtract_6d(actual, target)
+  #end
+  
+  global sampling_time = 0.008
+  global last_pos_err = [0,0,0,0,0,0]
+  
+  def get_JE_errors():
+    pos_act = get_actual_joint_positions()
+    pos_tgt = get_target_joint_positions()
+    pos_err = subtract_6d(pos_act, pos_tgt)
+    diff_pos_err = subtract_6d(pos_err, last_pos_err)
+    last_pos_err = pos_err
+    spd_JE_err = divide_6d_with_scalar(diff_pos_err, sampling_time)
+  end
+  
+  def get_acc_data():
+    acc_data = get_tool_accelerometer_reading()
+  end
+  
+  
+  ###### Calculate peak-peak errors ######
+  global pos_direction = [0,0,0,0,0,0]
+  global pos_start = [0,0,0,0,0,0]
+  global pos_last = [0,0,0,0,0,0]
+  global pos_peak_max = [0,0,0,0,0,0]
+  
+  #global spd_ME_direction = [0,0,0,0,0,0]
+  #global spd_ME_start = [0,0,0,0,0,0]
+  #global spd_ME_last = [0,0,0,0,0,0]
+  #global spd_ME_peak_max = [0,0,0,0,0,0]
+  
+  #global spd_JE_direction = [0,0,0,0,0,0]
+  #global spd_JE_start = [0,0,0,0,0,0]
+  #global spd_JE_last = [0,0,0,0,0,0]
+  #global spd_JE_peak_max = [0,0,0,0,0,0]
+  
+  #global acc_max = [0,0,0,0]
+  
+  
+  def get_position_peak_errors():
+    get_joint_position_error()
+    i = 0
+    while (i < 6):
+      if (update_data_for_joint[i]):
+        update_errors(1, i)
+      end
+      i = i + 1
+    end
+  end
+  
+  def get_JE_speed_peak_errors():
+    get_JE_errors()
+    i = 0
+    while (i < 6):
+      if (update_data_for_joint[i]):
+        update_errors(2, i)
+      end
+      i = i + 1
+    end
+  end
+  
+  def get_JE_pos_and_speed_peak_errors():
+    get_JE_errors()
+    i = 0
+    while (i < 6):
+      if (update_data_for_joint[i]):
+        update_errors(1, i)
+        update_errors(2, i)
+      end
+      i = i + 1
+    end
+  end
+  
+  #def get_ME_speed_peak_errors():
+  #  get_ME_joint_speed_error()
+  #  i = 0
+  #  while (i < 6):
+  #    if (update_data_for_joint[i]):
+  #      update_errors(3, i)
+  #    end
+  #    i = i + 1
+  #  end
+  #end
+  
+  #def get_accelerometer_max():
+  #  get_acc_data()
+  #  i = 0
+  #  while (i < 3):
+  #    sync()
+  #    if (acc_data[i] > acc_max[i]):
+  #      acc_max[i] = acc_data[i]
+  #    end
+  #  end
+  #  sync()
+  #  acc_norm = norm(acc_data)
+  #  sync()
+  #  if (acc_norm > acc_max[3]):
+  #    acc_max[3] = acc_norm
+  #  end
+  #  sync()
+  #end
+  
+  global spd_epsilon_sq = 0.00001
+  global spd_start = [0,0,0,0,0,0]
+  global samples_at_const_spd = [0,0,0,0,0,0]
+  global update_data_for_joint = [False,False,False,False,False,False]
+  
+  def is_speed_constant():
+    spd_tgt = get_target_joint_speeds()
+    spd_diff = subtract_6d(spd_start, spd_tgt)
+    i = 0
+    while (i < 6):
+      if (spd_diff[i]*spd_diff[i] > spd_epsilon_sq):
+        # Speed difference to high to be considered constant
+        spd_start[i] = spd_tgt[i]
+        samples_at_const_spd[i] = 0
+      else:
+        # Speed considered constant
+        samples_at_const_spd[i] = samples_at_const_spd[i] + 1
+      end
+      if (samples_at_const_spd[i] > 16):
+        update_data_for_joint[i] = True
+      else:
+        update_data_for_joint[i] = False
+        pos_start[i] = 0
+      end
+      i = i + 1
+    end
+  
+  end
+  
+  global temp_min = [100,100,100,100,100,100]
+  global temp_max = [-100,-100,-100,-100,-100,-100]
+  
+  def get_temperatures():
+    i = 0
+    while (i < 6):
+      temp = get_joint_temp(i)
+      if (update_data_for_joint[i]):
+        if (temp < temp_min[i]):
+          temp_min[i] = temp
+        end
+        if (temp > temp_max[i]):
+          temp_max[i] = temp
+        end
+      end
+      i = i + 1
+    end
+  end
+  
+  def update_errors(type, i):
+    ## Copy values ##
+    err_act = 0
+    err_last = 0
+    err_dir = 0
+    err_start = 0
+    err_max = 0
+    if (type == 1):
+      # evaluate position
+      err_act = pos_err[i]
+      err_last = pos_last[i]
+      err_dir = pos_direction[i]
+      err_start = pos_start[i]
+      err_max = pos_peak_max[i]
+  #  elif (type == 2):
+  #    # evaluate speed seen by JE
+  #    err_act = spd_JE_err[i]
+  #    err_last = spd_JE_last[i]
+  #    err_dir = spd_JE_direction[i]
+  #    err_start = spd_JE_start[i]
+  #    err_max = spd_JE_peak_max[i]
+  #  elif (type == 3):
+  #    # evaluate speed seen by ME
+  #    err_act = spd_ME_err[i]
+  #    err_last = spd_ME_last[i]
+  #    err_dir = spd_ME_direction[i]
+  #    err_start = spd_ME_start[i]
+  #    err_max = spd_ME_peak_max[i]
+    end
+  
+    ## Update copy variables ##
+    if (err_start == 0):
+      # Initial measurement
+      err_start = err_act
+      err_last = err_act
+    elif (err_dir == 0):
+      # Second measurement
+      if (err_act < err_last):
+        err_dir = -1
+      elif (err_act > err_last):
+        err_dir = 1
+      end
+    end
+  
+    if ((err_dir == 1) and (err_last < err_act)) or ((err_dir == -1) and (err_last > err_act)):
+      # Still moving in the same direction
+      err_last = err_act
+    elif ((err_dir == -1) and (err_last < err_act)) or ((err_dir == 1) and (err_last > err_act)):
+      # Changed direction
+      pos_peak = err_act - err_start
+      if (pos_peak < 0):
+        pos_peak = pos_peak * (-1)
+      end
+      if (pos_peak > err_max):
+        err_max = pos_peak
+      end
+      # Update direction, start and last to search for new peak value
+      err_dir = err_dir * (-1)
+      err_start = err_act
+      err_last = err_act
+    end
+  
+    ## Update original variables ##
+    if (type == 1):
+      # evaluate position
+      pos_last[i] = err_last
+      pos_direction[i] = err_dir
+      pos_start[i] = err_start
+      pos_peak_max[i] = err_max
+  #  elif (type == 2):
+  #    # evaluate speed seen by JE
+  #    spd_JE_last[i] = err_last
+  #    spd_JE_direction[i] = err_dir
+  #    spd_JE_start[i] = err_start
+  #    spd_JE_peak_max[i] = err_max
+  #  elif (type == 3):
+  #    # evaluate speed seen by ME
+  #    spd_ME_err[i] = err_act
+  #    spd_ME_last[i] = err_last
+  #    spd_ME_direction[i] = err_dir
+  #    spd_ME_start[i] = err_start
+  #    spd_ME_peak_max[i] = err_max
+    end
+  end
+  
+  
+  
+  
+  
+  ###### Popup (basis in DTI scripts) ########
+  
+  #global popup_info_to_show=0
+  #global popup_info_last_shown=0
+  
+  # To be called at initialization
+  def popup_startinfo():
+    # open connection
+    socket_open("127.0.0.1",29999,"internal")
+  end
+  
+  # To be called just before making a popup to ensure it is not hidden behind an existing one
+  def popup_close_popup():
+  #  popup_showinfo(0)
+    socket_send_string("close popup","internal")
+    socket_send_byte(10,"internal")
+    sleep(0.01)
+  end
+  
+  #def popup_showinfo(x):
+  #  # show message x; x==0 means all done!
+  #  popup_info_to_show = x
+  #end
+  
+  #def popup_check_and_update_info():
+  #  if (popup_info_to_show != popup_info_last_shown):
+  #    popup_update_info(popup_info_to_show)
+  #    popup_info_last_shown = popup_info_to_show
+  #  end
+  #end
+  
+  def popup_send_num_str(x):
+    n=1000
+    nonleftzero = False
+    while (n>=1):
+      m=floor(x / n)
+      if (m>0) or (n==1) or nonleftzero:
+        socket_send_byte(48+m,"internal")
+        nonleftzero = True
+      end
+      x = x-m*n
+      n = n / 10
+    end
+  end
+  
+  global pos_peak_urad = [0,0,0,0,0,0]
+  #global spd_peak_mradps = [0,0,0,0,0,0]
+  
+  def popup_update_error():
+    popup_close_popup()
+    sync()
+    socket_send_string("popup ","internal")
+    socket_send_string("MAX PEAK-PEAK POSITION ERROR <br>","internal")
+    i = 0
+    while (i < 6):
+      sync()
+      socket_send_string("joint ","internal")
+      popup_send_num_str(i)
+      socket_send_string(": ","internal")
+      sync()
+      pos_peak_urad[i] = pos_peak_max[i]*1000000
+      popup_send_num_str(pos_peak_urad[i])
+      socket_send_string("_  urad, (joint temp. ","internal")
+      popup_send_num_str(temp_min[i])
+      socket_send_string("_ - ","internal")
+      popup_send_num_str(temp_max[i])
+      socket_send_string("_ degrees Celcius) <br>","internal")
+      i = i + 1
+    end
+  #  sync()
+  #  socket_send_string("<br>MAX PEAK-PEAK SPEED ERROR <br>","internal")
+  #  i = 0
+  #  while (i < 6):
+  #    sync()
+  #    socket_send_string("joint ","internal")
+  #    popup_send_num_str(i)
+  #    socket_send_string(": ","internal")
+  #    sync()
+  #    spd_peak_mradps[i] = spd_JE_peak_max[i]*1000
+  #    popup_send_num_str(spd_peak_mradps[i])
+  #    socket_send_string("_  mrad/s <br>","internal")
+  #    i = i + 1
+  #  end
+  #  sync()
+  #  socket_send_string("<br>MAX PEAK-PEAK TOOL ACCELERATION <br>","internal")
+  #  socket_send_string("x-axis: ","internal")
+  #  sync()
+  #  popup_send_num_str(acc_max[0]*100)
+  #  socket_send_string("_  cm/s2 <br>y-axis: ","internal")
+  #  sync()
+  #  popup_send_num_str(acc_max[1]*100)
+  #  socket_send_string("_  cm/s2 <br>z-axis: ","internal")
+  #  sync()
+  #  popup_send_num_str(acc_max[2]*100)
+  #  socket_send_string("_  cm/s2 <br>norm: ","internal")
+  #  sync()
+  #  popup_send_num_str(acc_max[3]*100)
+  #  socket_send_string("_  cm/s2","internal")
+  #  sync()
+    socket_send_byte(10,"internal")
+  end
+  
+  
+  
+  
+  ##### Threads ######
+  global time_in_s=0
+  thread Thread_a():
+    while (True):
+      sleep(5)
+      popup_update_error()
+      time_in_s=time_in_s+5
+    end
+  end
+  
+  thread Thread_b():
+    while (True):
+      is_speed_constant()
+      get_temperatures()
+      get_position_peak_errors()
+  #    get_JE_pos_and_speed_peak_errors()
+      sync()
+  #    get_ME_speed_peak_errors()
+  #    get_accelerometer_max()
+  #    sync()
+  #    sleep(sampling_time)
+    end
+  end
+  
+  #global time_spent_ms = 0
+  #thread Thread_c():
+  #  while (True):
+  #    sleep(0.01)
+  #    time_spent_ms = time_spent_ms + 1
+  #  end
+  #end
+  
+  
+  
+  ###### Initialize ######
+  popup_startinfo()
+  threadId_Thread_a = run Thread_a()
+  threadId_Thread_b = run Thread_b()
+  #threadId_Thread_c = run Thread_c()
+  $ 3 "run_for_num_min≔2"
+  global run_for_num_min=2
+  $ 4 "has_run_for_min≔0"
+  global has_run_for_min=0
+  $ 11 "Thread_1"
+  thread Thread_1():
+    while (True):
+      $ 12 "If has_run_for_min ≥ run_for_num_min"
+      if (has_run_for_min  >=  run_for_num_min):
+        $ 13 "Halt"
+        halt
+      end
+      $ 14 "Wait: 60.0"
+      sleep(60.0)
+      $ 15 "has_run_for_min≔has_run_for_min + 1"
+      global has_run_for_min=has_run_for_min + 1
+    end
+  end
+  threadId_Thread_1 = run Thread_1()
+  while (True):
+    $ 5 "Robot Program"
+    $ 6 "start_pos≔get_actual_joint_positions()"
+    global start_pos= get_actual_joint_positions ()
+    $ 7 "MoveJ"
+    $ 8 "start_pos" "breakAfter"
+    movej(start_pos, a=0.8726646259971648, v=0.3490658503988659)
+    $ 9 "Waypoint_1" "breakAfter"
+    movej([-2.822808090840475, -3.6931570211993616, 2.5775485038757324, -3.439578358327047, 4.005061626434326, -3.470771614705221], a=0.8726646259971648, v=0.3490658503988659)
+    $ 10 "Waypoint_2" "breakAfter"
+    movej([2.9293572902679443, 0.9290443658828735, -2.6061530748950403, 0.7155383825302124, -1.418145004902975, 3.633150100708008], a=0.8726646259971648, v=0.3490658503988659)
+  end
+end

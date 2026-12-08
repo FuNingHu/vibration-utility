@@ -1,0 +1,16 @@
+ Program
+   BeforeStart
+     Script: G3_vibrations_magnitude.script_bak
+     run_for_num_min≔2
+     has_run_for_min≔0
+   Robot Program
+     start_pos≔get_actual_joint_positions()
+     MoveJ
+       start_pos
+       Waypoint_1
+       Waypoint_2
+   Thread_1
+     If has_run_for_min ≥ run_for_num_min
+       Halt
+     Wait: 60.0
+     has_run_for_min≔has_run_for_min + 1

@@ -1,0 +1,67 @@
+# dependencies
+node_modules/
+npm/
+node/
+package-lock.json
+
+# build output
+dist/
+target/
+tmp/
+docs/build/
+out-tsc/
+bazel-out/
+*.urcapx
+
+# Angular
+.angular/
+.sass-cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# issued activation files and local usage
+*.dlkeyx
+license_usage.json
+
+# logs and coverage
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+testem.log
+coverage/
+libpeerconnection.log
+connect.lock
+chrome-profiler-events*.json
+speed-measure-plugin*.json
+typings/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+*.sublime-workspace
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db

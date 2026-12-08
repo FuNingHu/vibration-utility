@@ -1,0 +1,84 @@
+@import '../../../styles.scss';
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
+.component {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
+// PolyScope X zoom changes --font-base-size (16 at 100%). At 100% the card is
+// 60% of the application page; a larger scale grows that box with the rest of the UI.
+.config-card {
+  --width: 100%;
+  --min-height: 0;
+  --max-height: none;
+  --ur-card-min-height: 0;
+  --ur-card-max-height: none;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(60% * var(--font-base-size, 16) / 16);
+  height: calc(60% * var(--font-base-size, 16) / 16);
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+}
+
+.config-card ::ng-deep .ur-card--icon-wrapper {
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: visible;
+  height: auto;
+}
+
+.config-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.config-toggle {
+  align-self: center;
+}
+
+.config-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.config-section.is-disabled {
+  pointer-events: none;
+}
+
+.config-title {
+  font: var(--font-title-medium);
+  color: var(--color-font-primary);
+}
+
+.config-section.is-disabled .config-title {
+  color: var(--color-font-disabled);
+}
+
+.run-for-input {
+  display: block;
+  align-self: flex-start;
+  width: calc(100% / 3);
+}

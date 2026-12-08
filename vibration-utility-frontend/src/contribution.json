@@ -1,0 +1,24 @@
+{
+  "applicationNodes": [ 
+    {
+      "translationPath": "assets/i18n/",
+      "behaviorURI": "vibration-utility-app.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "funh-vibration-utility-vibration-utility-app"
+    }
+    ],
+  "programNodes": [],
+  "smartSkills": [],
+  "sidebarItems": [
+    {
+      "name": "funh-vibration-utility-vibration-utility-sidebar",
+      "iconURI": "assets/icons/vibration-utility.svg",
+      "presenterURI": "main.js",
+      "componentTagName": "funh-vibration-utility-vibration-utility-sidebar",
+      "behaviorURI": "vibration-utility-sidebar.worker.js",
+      "translationPath": "assets/i18n/",
+      "size": "large"
+    }
+  ],
+  "operatorScreens": []
+}

@@ -1,0 +1,16 @@
+{
+    "application": {
+        "nodes": {
+            "funh-vibration-utility-vibration-utility-app": {
+                "displayHz": "每秒刷新次数"
+            }
+        }
+    },
+    "sidebar-items": {
+        "funh-vibration-utility-vibration-utility-sidebar": {
+            "title": "测量 输出",
+            "chartTime": "时间 (s)",
+            "chartPeak": "峰峰值 (urad)"
+        }
+    }
+}

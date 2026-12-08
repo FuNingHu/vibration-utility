@@ -1,0 +1,118 @@
+<section class="sidebar">
+    <ur-heading [size]="'medium'">
+        {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.heading' | translate }}
+    </ur-heading>
+    <p class="waiting" *ngIf="!hasData">
+        {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.waiting' | translate }}
+    </p>
+    <div class="measurement-table">
+    <table>
+        <thead>
+            <tr>
+                <th>{{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.joint' | translate }}</th>
+                <th>{{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.peak' | translate }}</th>
+                <th>{{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.tempMin' | translate }}</th>
+                <th>{{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.tempMax' | translate }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of rows; let index = index">
+                <td>{{ index }}</td>
+                <td>{{ row ? row.peakUrad : '-' }}</td>
+                <td>{{ row ? row.tempMin : '-' }}</td>
+                <td>{{ row ? row.tempMax : '-' }}</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    <div class="chart" *ngIf="hasData && curves.length">
+        <div class="chart-body">
+        <div class="y-title" [style.padding-left.%]="yTitleInset">
+            {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.chartPeak' | translate }}
+        </div>
+        <svg
+            class="peak-chart"
+            [attr.viewBox]="'0 0 ' + chartWidth + ' ' + chartHeight"
+            preserveAspectRatio="none"
+            role="img"
+        >
+            <line
+                *ngFor="let tick of yTicks"
+                class="grid"
+                [attr.x1]="plotLeft"
+                [attr.x2]="plotLeft + plotWidth"
+                [attr.y1]="tick.at"
+                [attr.y2]="tick.at"
+            ></line>
+            <line
+                *ngFor="let tick of xTicks"
+                class="grid"
+                [attr.x1]="tick.at"
+                [attr.x2]="tick.at"
+                [attr.y1]="plotTop"
+                [attr.y2]="plotBottom"
+            ></line>
+            <line class="axis" [attr.x1]="plotLeft" [attr.x2]="plotLeft + plotWidth" [attr.y1]="plotBottom" [attr.y2]="plotBottom"></line>
+            <line class="axis" [attr.x1]="plotLeft" [attr.x2]="plotLeft" [attr.y1]="plotTop" [attr.y2]="plotBottom"></line>
+            <text
+                *ngFor="let tick of xTicks"
+                class="tick"
+                [attr.x]="tick.at"
+                [attr.y]="plotBottom + 14"
+                text-anchor="middle"
+            >{{ tick.label }}</text>
+            <text
+                *ngFor="let tick of yTicks"
+                class="tick"
+                [attr.x]="plotLeft - 8"
+                [attr.y]="tick.at"
+                text-anchor="end"
+                dominant-baseline="middle"
+            >{{ tick.label }}</text>
+            <polyline
+                *ngFor="let curve of curves"
+                [attr.points]="curve.points"
+                [attr.stroke]="curve.color"
+                fill="none"
+                stroke-width="2"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+            ></polyline>
+            <circle
+                *ngFor="let curve of curves"
+                [attr.cx]="curve.dotX"
+                [attr.cy]="curve.dotY"
+                r="3"
+                [attr.fill]="curve.color"
+            ></circle>
+            <g *ngFor="let curve of curves">
+                <polygon class="bubble-tail" [attr.points]="curve.tail" [attr.fill]="curve.color"></polygon>
+                <rect
+                    class="bubble"
+                    [attr.x]="curve.bubbleX"
+                    [attr.y]="curve.bubbleY"
+                    width="22"
+                    height="18"
+                    rx="9"
+                    [attr.fill]="curve.color"
+                ></rect>
+                <text
+                    class="bubble-label"
+                    [attr.x]="curve.bubbleX + 11"
+                    [attr.y]="curve.bubbleY + 13"
+                    text-anchor="middle"
+                >{{ curve.joint }}</text>
+            </g>
+        </svg>
+        <div class="x-title" [style.padding-right.%]="xTitleInset">
+            {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.chartTime' | translate }}
+        </div>
+        </div>
+        <div class="legend">
+            <span *ngFor="let curve of curves">
+                <i [style.background]="curve.color"></i>
+                {{ curve.joint }}
+            </span>
+        </div>
+    </div>
+</section>
