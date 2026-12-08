@@ -361,6 +361,7 @@ end
 thread Thread_1():
   while (True):
     if (has_run_for_min >= run_for_num_min):
+      stopj(2)
       halt
     end
     sleep(${WAIT_SECONDS})

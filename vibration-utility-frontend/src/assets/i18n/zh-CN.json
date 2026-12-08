@@ -10,7 +10,12 @@
         "funh-vibration-utility-vibration-utility-sidebar": {
             "title": "测量 输出",
             "chartTime": "时间 (s)",
-            "chartPeak": "峰峰值 (urad)"
+            "chartPeak": "峰峰值 (urad)",
+            "export": "导出",
+            "exportDone": "已导出到 U 盘：{{file}}",
+            "exportNoUsb": "未检测到 U 盘",
+            "exportNoData": "没有可导出的数据",
+            "exportFailed": "导出失败"
         }
     }
 }

@@ -15,13 +15,17 @@
           "funh-vibration-utility-vibration-utility-sidebar": {
             "title": "Meas. Output",
             "heading": "MAX PEAK-PEAK POSITION ERROR",
-            "waiting": "Waiting for program data",
             "joint": "Joint",
             "peak": "Peak-peak (urad)",
             "tempMin": "Temp min (°C)",
             "tempMax": "Temp max (°C)",
             "chartTime": "Time (s)",
-            "chartPeak": "Peak-peak (urad)"
+            "chartPeak": "Peak-peak (urad)",
+            "export": "Export",
+            "exportDone": "Exported to USB: {{file}}",
+            "exportNoUsb": "No USB drive detected",
+            "exportNoData": "No data to export",
+            "exportFailed": "Export failed"
           }
     }
 }

@@ -2,9 +2,6 @@
     <ur-heading [size]="'medium'">
         {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.heading' | translate }}
     </ur-heading>
-    <p class="waiting" *ngIf="!hasData">
-        {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.waiting' | translate }}
-    </p>
     <div class="measurement-table">
     <table>
         <thead>
@@ -25,7 +22,7 @@
         </tbody>
     </table>
     </div>
-    <div class="chart" *ngIf="hasData && curves.length">
+    <div class="chart">
         <div class="chart-body">
         <div class="y-title" [style.padding-left.%]="yTitleInset">
             {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.chartPeak' | translate }}
@@ -104,15 +101,25 @@
                 >{{ curve.joint }}</text>
             </g>
         </svg>
-        <div class="x-title" [style.padding-right.%]="xTitleInset">
-            {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.chartTime' | translate }}
         </div>
+        <div class="chart-footer">
+            <div class="legend">
+                <span *ngFor="let item of legend">
+                    <i [style.background]="item.color"></i>
+                    {{ item.joint }}
+                </span>
+            </div>
+            <div class="x-title">
+                {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.chartTime' | translate }}
+            </div>
         </div>
-        <div class="legend">
-            <span *ngFor="let curve of curves">
-                <i [style.background]="curve.color"></i>
-                {{ curve.joint }}
-            </span>
+        <div class="export-row">
+            <ur-button type="filled" [disabled]="exporting || !usbMounted || programRunning" (handleClick)="exportCsv()">
+                {{ 'sidebar-items.funh-vibration-utility-vibration-utility-sidebar.export' | translate }}
+            </ur-button>
+            <div class="export-status-slot" *ngIf="exportStatus">
+                <span #exportStatusText class="export-status">{{ exportStatus }}</span>
+            </div>
         </div>
     </div>
 </section>
