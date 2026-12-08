@@ -8,8 +8,7 @@ This project is a template example of a URCap containing a Web frontend and a Do
 | --- | --- | --- |
 | Result display | A popup shows live results once every 5 seconds | The sidebar shows results, up to 8 times per second |
 | Reading the values | Values must be read quickly in the popup and can be misaligned | A live chart shows the error trend of each axis |
-| Program setup | The robot program needs variable declarations and threads added by hand | Only MoveJ waypoints are inserted; the other steps are added automatically |
-| End of test | `halt` stops the program immediately | `stopj(2)` decelerates the robot to a smooth stop, then `halt` ends the program |
+| Program setup | The `Robot Program` needs variable declarations and threads added by hand | Only MoveJ waypoints inserted in `Robot Program`; the other steps are automated |
 
 ## Build and Deploy Sample
 

@@ -58,6 +58,7 @@ interface ChartCurve {
 }
 
 const JOINT_COUNT = 6;
+const PEAK_LIMIT_URAD = 150;
 const POLL_MS = Math.round(1000 / DISPLAY_HZ_MAX);
 const MAX_SAMPLES = 4000;
 const CHART_W = 640;
@@ -96,6 +97,7 @@ export class VibrationUtilitySidebarComponent implements SidebarItemPresenter, O
     protected readonly plotBottom = PAD_T + PLOT_H;
     protected readonly yTitleInset = (PAD_L / CHART_W) * 100;
     protected readonly legend = JOINT_COLORS.map((color, joint) => ({ color, joint }));
+    protected readonly peakLimitUrad = PEAK_LIMIT_URAD;
 
     protected rows: Array<JointMeasurement | undefined> = Array.from({ length: JOINT_COUNT });
     protected xTicks: ChartTick[] = axisTicksAt(1, PAD_L, PLOT_W);

@@ -42,6 +42,10 @@ th {
   font: var(--font-label-medium);
 }
 
+td.over-limit {
+  color: #d32f2f;
+}
+
 .chart,
 .chart-body {
   display: contents;
