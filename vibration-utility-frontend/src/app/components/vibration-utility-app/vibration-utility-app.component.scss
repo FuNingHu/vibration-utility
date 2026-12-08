@@ -52,7 +52,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
+  gap: var(--spacing-04);
   width: 100%;
 }
 
@@ -64,7 +64,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
+  gap: var(--spacing-04);
   width: 100%;
 }
 
@@ -84,7 +84,7 @@
 .run-for-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-04);
   width: 100%;
 }
 
@@ -96,21 +96,22 @@
 .run-for-badge.filled {
   flex: 0 0 auto;
   background-color: var(--color-brand-blue-100);
+  border-color: var(--color-brand-blue-300);
 }
 
 .threshold-row {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: var(--spacing-04);
   width: fit-content;
   align-self: flex-start;
   flex: 0 0 auto;
-  padding-bottom: 4px;
+  padding-bottom: var(--spacing-02);
 }
 
 .threshold-label {
-  font: var(--font-label-medium);
+  font: var(--font-label);
   color: var(--color-font-primary);
 }
 

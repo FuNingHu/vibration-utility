@@ -68,12 +68,9 @@
             >{{ tick.label }}</text>
             <polyline
                 *ngFor="let curve of curves"
+                class="series"
                 [attr.points]="curve.points"
                 [attr.stroke]="curve.color"
-                fill="none"
-                stroke-width="2"
-                stroke-linejoin="round"
-                stroke-linecap="round"
             ></polyline>
             <circle
                 *ngFor="let curve of curves"

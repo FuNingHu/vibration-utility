@@ -72,7 +72,14 @@ const PLOT_H = CHART_H - PAD_T - PAD_B;
 const BUBBLE_W = 22;
 const BUBBLE_H = 18;
 const BUBBLE_GAP = 4;
-const JOINT_COLORS = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#17becf'];
+const JOINT_COLORS = [
+    'var(--color-brand-blue-600)',
+    'var(--color-yellow-600)',
+    'var(--color-green-700)',
+    'var(--color-red-600)',
+    'var(--color-purple-600)',
+    'var(--color-blue-700)',
+];
 
 @Component({
     templateUrl: './vibration-utility-sidebar.component.html',
